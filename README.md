@@ -6,6 +6,7 @@ Updated by [Brian D. Weitzner](https://github.com/weitzner), April 29, 2014 as a
 Updated by [John Muschelli](https://github.com/muschellij2), January 29, 2016 and now uses a makefile as available [here](https://github.com/muschellij2/PhD_Thesis) <br>
 Updated by [Leonardo Collado Torres](https://github.com/lcolladotor) on April 13, 2016 as available at [GitHub](https://github.com/lcolladotor/jhu-thesis-template) or as an [Overleaf template](https://www.overleaf.com/latex/templates/johns-hopkins-university-unofficial-thesis-template/tqdzgmrxgbtg#.Vw-NrRMrJuU)<br>
 Updated by [Ben Ackerman](https://github.com/benjamin-ackerman) on July 17, 2020 as available on [GitHub](https://github.com/benjamin-ackerman/jhu-thesis-template) to conform to the latest Sheridan Libraries formatting requirements.
+Updated by [Lily Koffman](https://www.lilykoff.com/) in April 2026 as available on [GitHub](https://github.com/lilykoff/jhu-thesis-template) to conform to 2026 Sheridan Libraries formatting requirements.
 
 This archive is intended to simplify the process of creating a thesis
 in LaTeX that complies with the JHU formatting requirements found [here](https://www.library.jhu.edu/library-services/electronic-theses-dissertations/formatting-requirements/).
