@@ -165,26 +165,6 @@ natbib = true
 \setcounter{tocdepth}{4}
 \setcounter{secnumdepth}{4}
 
-% Define abstract command to work with plain page style (no thispagestyle{empty})
-% Force page numbers on all chapter pages and redefine abstract to not suppress page numbers
-\makeatletter
-\renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
-                    \thispagestyle{plain}%
-                    \global\@topnum\z@
-                    \@afterindentfalse
-                    \secdef\@chapter\@schapter}
-                    
-% Redefine abstract environment to NOT use \thispagestyle{empty} and keep normal margins
-\renewenvironment{abstract}{%
-  \par
-  \begin{center}%
-    {\bfseries\abstractname}%
-  \end{center}%
-  \small
-}{%
-  \par\addvspace{\baselineskip}
-}
-\makeatother
 
 \begin{document}
 
@@ -210,11 +190,11 @@ in conformity with the requirements for the degree of\\
 Doctor of Philosophy }\\
 \vspace*{.75in}
 {\bf Baltimore, Maryland} \\
-{\bf June, 2020} \\     % change it accordingly! Put month of submission, not of thesis defense (if different)
+{\bf May 2026} \\     % change it accordingly! Use the Month Year format, without a comma, for the month you submit your ETD, not that of your thesis defense (if different)
 \vspace*{.5in} % may need to change this to get everything to fit on the same page - can't spill into next page 
 \begin{small}
 {\bf \copyright{ }2026 Your Name} \\ % change the year if needed! removed "by" in accordance with 2026 ETL formatting requirements
-{\bf All rights reserved}
+{\bf All Rights Reserved}
 \end{small}
 \end{center}
 \newpage 
