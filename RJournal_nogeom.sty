@@ -39,7 +39,8 @@
 %   sf   & helvetica
 %   math & palatino
 
-\RequirePackage{microtype}
+% Skip the footnote patch, which microtype can't apply with these packages
+\RequirePackage[nopatch=footnote]{microtype}
 
 \RequirePackage[scaled=0.92]{helvet}
 \RequirePackage{palatino,mathpazo}

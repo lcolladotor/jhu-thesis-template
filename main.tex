@@ -16,6 +16,8 @@
 
 \pdfminorversion=4\relax
 \pdfobjcompresslevel=0\relax
+%% Include PDF files of newer PDF versions (like the CV) without warnings
+\pdfinclusionerrorlevel=-1\relax
 %% Followed the information from https://www.overleaf.com/latex/examples/creating-pdf-slash-a-and-pdf-slash-x-files/bbbycnbyqhnm#.Vw6_XBMrLm1 to create a PDF/A file in Overleaf
 \usepackage[a-1b]{pdfx} % Need this to create a PDF/A file
 
@@ -108,8 +110,8 @@
 \newenvironment{kframe}{%
  \def\at@end@of@kframe{}%
  \ifinner\ifhmode%
-  \def\at@end@of@kframe{\end{minipage}}%
-  \begin{minipage}{\columnwidth}%
+  \def\at@end@of@kframe{\end{minipage}}% chktex 10
+  \begin{minipage}{\columnwidth}% chktex 15
  \fi\fi%
  \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
  \colorbox{shadecolor}{##1}\hskip-\fboxsep
@@ -258,9 +260,11 @@ Doctor of Philosophy }\\
 
 % CV PDF file downloaded from the moderncv template available at Overleaf
 % https://www.overleaf.com/latex/templates/modern-cv-and-cover-letter-2015-version/sttkgjcysttn#.Vw6PFRMrL65
-% CV must be in the table of contents: addtotoc adds it with the page number
-% and link of the first page of the CV PDF
-\includepdf[pages={-}, pagecommand={}, addtotoc={1, chapter, 0, Curriculum Vitae, cv}]{moderncv-2015.pdf} %continue page numbering through CV
+% CV must be in the table of contents: add the unnumbered entry on the first
+% page of the CV, then include the rest of the pages. pagecommand={} keeps the
+% page numbers going through the CV.
+\includepdf[pages=1, pagecommand={\phantomsection\addcontentsline{toc}{chapter}{Curriculum Vitae}}]{moderncv-2015.pdf}
+\includepdf[pages=2-, pagecommand={}]{moderncv-2015.pdf} % remove this line if your CV is only one page long
 % \includepdf[pages={-}, pagecommand={\thispagestyle{plain}}, scale=0.9, offset=0 40]{CV_xx.pdf} % use this if you need to scale the CV and/or adjust the vertical position of the CV on the page
 
 \end{document}
