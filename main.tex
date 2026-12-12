@@ -164,6 +164,28 @@ natbib = true
 
 \setcounter{tocdepth}{4}
 \setcounter{secnumdepth}{4}
+
+% Define abstract command to work with plain page style (no thispagestyle{empty})
+% Force page numbers on all chapter pages and redefine abstract to not suppress page numbers
+\makeatletter
+\renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
+                    \thispagestyle{plain}%
+                    \global\@topnum\z@
+                    \@afterindentfalse
+                    \secdef\@chapter\@schapter}
+                    
+% Redefine abstract environment to NOT use \thispagestyle{empty} and keep normal margins
+\renewenvironment{abstract}{%
+  \par
+  \begin{center}%
+    {\bfseries\abstractname}%
+  \end{center}%
+  \small
+}{%
+  \par\addvspace{\baselineskip}
+}
+\makeatother
+
 \begin{document}
 
 \newcommand{\bm}[1]{ \mbox{\boldmath $ #1 $} }
@@ -189,20 +211,23 @@ Doctor of Philosophy }\\
 \vspace*{.75in}
 {\bf Baltimore, Maryland} \\
 {\bf June, 2020} \\     % change it accordingly! Put month of submission, not of thesis defense (if different)
-\vspace*{.5in}
+\vspace*{.5in} % may need to change this to get everything to fit on the same page - can't spill into next page 
 \begin{small}
-{\bf \copyright{ }2020 by Your Name} \\ % change the year if needed!
+{\bf \copyright{ }2026 Your Name} \\ % change the year if needed! removed "by" in accordance with 2026 ETL formatting requirements
 {\bf All rights reserved}
 \end{small}
 \end{center}
 \newpage 
 
+
 % Add acknowledgements
 \pagestyle{plain}
 \pagenumbering{roman}
 \setcounter{page}{2}
-\include{abstract/abstract}
+\addcontentsline{toc}{chapter}{Abstract} % need to add abstract to table of contents
+\include{abstract/abstract} % make sure to add abstract, committee, and acknowledgments here as separate TeX files in their respective directories 
 \include{committee/committee}
+\addcontentsline{toc}{chapter}{Acknowledgments} % need to add acknowledgments to table of contents
 \include{acknowledgments/acknowledgments}
 
 %\cleardoublepage
@@ -220,7 +245,7 @@ Doctor of Philosophy }\\
 
 \cleardoublepage % Needed because our intro chapter doesn't really have anything
 \pagenumbering{arabic}
-
+\pagestyle{plain}  % Ensure plain page style continues
 
 % add your chapters, best way is to have separate TeX files for each chapter
 %\include{chapter0}
@@ -235,7 +260,7 @@ Doctor of Philosophy }\\
 \begin{refsection}[intro_chapter/intro_chapter.bib]
 \include{intro_chapter/intro_chapter}
 \cleardoublepage
-\printbibliography[title={References}]
+\printbibliography[heading=bibintoc, title={References}] % ensures that references are in table of contents
 \end{refsection}
 
 %% If using Overleaf, you'll have to upload the resulting tex file & figures
@@ -243,13 +268,13 @@ Doctor of Philosophy }\\
 \begin{refsection}[rnw_chapter/rnw_chapter.bib]
 \include{rnw_chapter/rnw_chapter}
 \cleardoublepage
-\printbibliography[title={References}]
+\printbibliography[heading=bibintoc, title={References}]
 \end{refsection}
 
 \begin{refsection}[conclusion_chapter/conclusion_chapter.bib]
 \include{conclusion_chapter/conclusion_chapter}
 \cleardoublepage
-\printbibliography[title={References}]
+\printbibliography[heading=bibintoc, title={References}]
 \end{refsection}
 
 
@@ -257,6 +282,6 @@ Doctor of Philosophy }\\
 % https://www.overleaf.com/latex/templates/modern-cv-and-cover-letter-2015-version/sttkgjcysttn#.Vw6PFRMrL65
 \addcontentsline{toc}{chapter}{Curriculum Vitae} % CV must be in table of contents
 \includepdf[pages={-}, pagecommand={}]{moderncv-2015.pdf} %continue page numbering through CV
-
+% \includepdf[pages={-}, pagecommand={\thispagestyle{plain}}, scale=0.9, offset=0 40]{CV_xx.pdf} % use this if you need to scale the CV and/or adjust the vertical position of the CV on the page
 
 \end{document}
