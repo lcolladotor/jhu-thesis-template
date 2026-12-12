@@ -10,6 +10,17 @@
 %% It's your responsability to make sure that your thesis complies with 
 %% JHU's formatting rules available at https://www.library.jhu.edu/library-services/electronic-theses-dissertations/formatting-requirements/
 
+%% Hide three harmless warnings from other packages. Load silence before
+%% everything else so it can filter warnings from packages loaded later.
+\RequirePackage{silence}
+%% pdfx loads xcolor with its obsolete hyperref option
+\WarningFilter{xcolor}{Package option `hyperref' is obsolete}
+%% pdfx uses RGB colors, as PDF/A requires
+\WarningFilter{pdfx}{Setting all color commands to rgb}
+%% backend = bibtex is used on purpose (see the makefile); biblatex always
+%% notes that biber has more features
+\WarningFilter{biblatex}{Using fall-back bibtex backend}
+
 \documentclass[12pt]{report}
 
 %% This was the setup recommended at https://github.com/weitzner/jhu-thesis-template
@@ -111,8 +122,8 @@
 \newenvironment{kframe}{%
  \def\at@end@of@kframe{}%
  \ifinner\ifhmode%
-  \def\at@end@of@kframe{\end{minipage}}% chktex 10
-  \begin{minipage}{\columnwidth}% chktex 15
+  \def\at@end@of@kframe{\endminipage}%
+  \minipage{\columnwidth}%
  \fi\fi%
  \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
  \colorbox{shadecolor}{##1}\hskip-\fboxsep
